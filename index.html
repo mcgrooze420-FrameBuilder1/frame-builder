@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1119">
-<title>Frame Builder 2.3</title>
+<title>Frame Builder 2.3.1</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1119;--surface:#111b27;--raised:#182534;--line:#29394a;--text:#edf4fa;--muted:#a7b9cc;--accent:#65e6d3;--gold:#e9be72;--red:#f99a9a;--violet:#d4a9fa;--shadow:0 12px 35px #0002}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent)}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button{cursor:pointer;color:var(--text);background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-weight:650;white-space:nowrap}button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.4;cursor:default}button.primary{background:var(--accent);color:#09231f;border-color:var(--accent)}button.primary:hover{background:#a1f5e8;color:#09231f}input,select{min-width:0;width:100%;background:#0c1620;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text)}input::placeholder{color:#8396a9}
@@ -32,7 +32,7 @@ body{background:radial-gradient(ellipse at 85% 0,#15303b 0,transparent 34%),radi
 <body>
 <div class="shell">
 <aside class="sidebar">
-  <div class="brand"><div class="mark" aria-hidden="true">✦</div><div><strong>Frame Builder</strong><small>Version 2.3</small></div></div>
+  <div class="brand"><div class="mark" aria-hidden="true">✦</div><div><strong>Frame Builder</strong><small>Version 2.3.1</small></div></div>
   <nav class="nav" aria-label="Main navigation">
     <a href="#advisor"><span class="navicon" aria-hidden="true">✧</span>Warframe advisor</a><a href="#equipment"><span class="navicon" aria-hidden="true">◇</span>Equipment advisor</a>
     <a class="active" href="#inventory" data-view="all"><span class="navicon" aria-hidden="true">▦</span>Mod catalogue</a>
@@ -287,8 +287,9 @@ function acquisitionMarkup(m,max=4){
  const drops=(m.drops||[]).filter(d=>d.location).slice().sort((a,b)=>(b.chance??-1)-(a.chance??-1));
  const known=drops.slice(0,max).map(d=>`<li>${esc(d.location)}${Number.isFinite(d.chance)&&d.chance>0&&d.chance<100?` <span class="drop-rate">(${esc(String(d.chance))}% listed)</span>`:''}</li>`).join('');
  const wiki=m.wiki&&/^https:\/\/wiki\.warframe\.com\/w\//i.test(m.wiki)?m.wiki:`https://wiki.warframe.com/w/Special:Search?search=${encodeURIComponent(m.name)}`;
- return `<details class="acquisition"><summary>Where to get it</summary>${known?`<ul>${known}</ul>${drops.length>max?`<div class="sub">${drops.length-max} more listed source${drops.length-max===1?'':'s'}; see wiki.</div>`:''}`:'<div class="sub">No source supplied in the catalogue. Check the wiki for vendors, quests or other acquisition details.</div>'}${m.tradable===true?'<div class="sub">Also listed as tradable.</div>':''}<a href="${esc(wiki)}" target="_blank" rel="noopener noreferrer">Mod acquisition guide ↗</a></details>`;
+ return `<details class="acquisition"><summary>Where to get it</summary>${!supportedModRecord(m)?'<div class="sub">Alternate or legacy catalogue record; excluded from build recommendations. Verify the current mod version in-game.</div>':''}${known?`<ul>${known}</ul>${drops.length>max?`<div class="sub">${drops.length-max} more listed source${drops.length-max===1?'':'s'}; see wiki.</div>`:''}`:'<div class="sub">No source supplied in the catalogue. Check the wiki for vendors, quests or other acquisition details.</div>'}${m.tradable===true?'<div class="sub">Also listed as tradable.</div>':''}<a href="${esc(wiki)}" target="_blank" rel="noopener noreferrer">Mod acquisition guide ↗</a></details>`;
 }
+function supportedModRecord(m,missing=false){return !/\/(?:Pvp(?:Mods)?|Expert|Intermediate)\/|OnHeavyKill/i.test(m.id)&&(!missing||!/\/Beginner\//i.test(m.id))}
 function upgradeRoadmap(config){
  const {picks,slots,limit,cost,baseScore,candidates,family,slotCost,evaluate}=config;
  const byIndex=new Map(picks.map(x=>[x.i,x]));
@@ -296,7 +297,7 @@ function upgradeRoadmap(config){
  const bestByName=new Map();
  for(const m of candidates){
   const v=getInv(m),existing=picks.find(x=>x.m.id===m.id),rankMax=Math.min(m.maxRank??0,m.statLines.length-1);
-  if(rankMax<0||!m.statLines.length||(!v.owned&&ownedNames.has(m.name.toLowerCase()))||(v.owned&&(!existing||v.rank>=rankMax)))continue;
+  if(!supportedModRecord(m,!v.owned)||rankMax<0||!m.statLines.length||(!v.owned&&ownedNames.has(m.name.toLowerCase()))||(v.owned&&(!existing||v.rank>=rankMax)))continue;
   const group=family(m);if(!group)continue;
   let top=null;
   for(const sl of slots){
@@ -346,7 +347,7 @@ function setupAdvisor(initialFrames){
  function invalidate(msg){if(generated){generated=false;res.classList.remove('stale');res.innerHTML='<div class="advisor-empty">'+esc(msg)+'</div>';$('advisorStatus').textContent=msg;}else updateStatus();}
  function updateStatus(){
   if(generated)return;
-  const n=catalog.filter(m=>getInv(m).owned&&((m.compat==='WARFRAME'&&groups.has(m.name))||(m.compat==='AURA'&&Object.hasOwn(AURA_POINTS,m.name)))).length;
+  const n=catalog.filter(m=>getInv(m).owned&&supportedModRecord(m)&&((m.compat==='WARFRAME'&&groups.has(m.name))||(m.compat==='AURA'&&Object.hasOwn(AURA_POINTS,m.name)))).length;
   $('advisorStatus').textContent=catalog.length?(n+' supported owned mod '+(n===1?'entry':'entries')+' available'):'Waiting for mod catalogue…';
  }
  fillFrames();setupPolarity();updateStatus();
@@ -401,7 +402,7 @@ function setupAdvisor(initialFrames){
  const add=(a,b)=>a.map((x,i)=>x+b[i]);
  function suggest(frame,mode,budget,slots,exilus,auraPol){
   const w=weights(frame,mode);
-  const owned=catalog.filter(m=>getInv(m).owned&&m.baseDrain!==null&&m.maxRank!==null&&m.statLines.length);
+  const owned=catalog.filter(m=>getInv(m).owned&&supportedModRecord(m)&&m.baseDrain!==null&&m.maxRank!==null&&m.statLines.length);
   const auraOptions=owned.filter(m=>m.compat==='AURA'&&m.baseDrain<0&&Object.hasOwn(AURA_POINTS,m.name)).map(m=>({m,r:getInv(m).rank}));
   const auraVal=a=>{let benefit=AURA_POINTS[a.m.name]*(a.r+1)/((a.m.maxRank??a.r)+1);if(frame.power===0&&["Energy Siphon","Dreamer's Bond"].includes(a.m.name))benefit*=.2;if(frame.name==='Uriel'&&a.m.name==="Summoner's Wrath")benefit+=.65;if(frame.shield===0&&a.m.name==='Brief Respite')benefit=0;return benefit+auraBonus(a,auraPol)*.047;};
   auraOptions.sort((a,b)=>auraVal(b)-auraVal(a));
@@ -472,7 +473,7 @@ function setupEquipment(profiles){
  const norm=s=>String(s||'').trim().toLowerCase();
  const baseName=s=>norm(s).replace(/^(primed|prisma|vandal|wraith|kuva|tenet|coda) /,'').replace(/ (prime|prisma|vandal|wraith)$/,'');
  const familyName=s=>norm(s).replace(/^(primed|amalgam|archon|sacrificial) /,'');
- const families=[['split chamber','galvanized chamber'],['barrel diffusion','galvanized diffusion'],["hell's chamber",'galvanized hell'],['rifle aptitude','galvanized aptitude'],['shotgun savvy','galvanized savvy'],['sure shot','galvanized shot'],['true steel','steel','galvanized steel'],['pressure point','pressure'],['melee elementalist','galvanized elementalist'],['enhanced vitality','link vitality'],['calculated redirection','link redirection'],['metal fiber','link fiber'],['regen','primed regen'],['animal instinct','primed animal instinct'],['vacuum','fetch']];
+ const families=[['point strike','critical delay'],['blunderbuss','critical deceleration'],['pistol gambit','creeping bullseye'],['split chamber','galvanized chamber'],['barrel diffusion','galvanized diffusion'],["hell's chamber",'galvanized hell'],['rifle aptitude','galvanized aptitude'],['shotgun savvy','galvanized savvy'],['sure shot','galvanized shot'],['true steel','steel','galvanized steel'],['pressure point','pressure'],['melee elementalist','galvanized elementalist'],['enhanced vitality','link vitality'],['calculated redirection','link redirection'],['metal fiber','link fiber'],['regen','primed regen'],['animal instinct','primed animal instinct'],['vacuum','fetch']];
  function family(m){const n=familyName(m.name);return families.find(a=>a.includes(n))?.[0]||n}
  function weaponType(p){
   if(cat.value!=='SentinelWeapons')return p.t;
@@ -480,6 +481,7 @@ function setupEquipment(profiles){
  }
  function compatible(m,p){
   const c=norm(m.compat),t=m.type,n=norm(p.n),b=baseName(p.n),w=weaponType(p),k=cat.value;
+  if(!supportedModRecord(m)||/cannonade/i.test(m.name))return false;
   if(m.baseDrain==null||m.baseDrain<0||/conclave|riven/i.test(t)||/\/Pvp(?:Mods)?\/|\/Railjack\//i.test(m.id))return false;
   if(/conditioning|elemental vice/i.test(m.name)||/convert[s]? .*elemental|changes .*damage type/i.test(m.description))return false;
   if(k==='Beast Claws'){
@@ -511,7 +513,7 @@ function setupEquipment(profiles){
   const lines=m.statLines[Math.min(rank,m.statLines.length-1)]||[];const out={};
   for(const line of lines){
    const match=String(line).trim().replace(/−/g,'-').match(/^([+-]?\d+(?:\.\d+)?)\s*%\s*(.+)$/);if(!match)continue;
-   const key=statKeys.find(([r])=>r.test(norm(match[2])))?.[1];if(key)out[key]=(out[key]||0)+Number(match[1])/100;
+   const label=norm(match[2]),bowQualifier=/^fire rate \(x2 for bows\)$/.test(label);const key=statKeys.find(([r])=>r.test(bowQualifier?'fire rate':label))?.[1];if(key)out[key]=(out[key]||0)+Number(match[1])/100*(bowQualifier&&weaponType(profile())==='Bow'?2:1);
   }
   if(companion()&&utility.test(m.name))out.utility=.55+.45*(rank/Math.max(1,m.maxRank||1));
   return out;
