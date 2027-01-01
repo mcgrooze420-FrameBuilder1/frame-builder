@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frame Builder 1.0</title>
+<style>
+:root{--bg:#0a1018;--panel:#111c29;--panel2:#172536;--line:#26394d;--text:#eaf2fb;--muted:#9aafc4;--cyan:#52d7e8;--gold:#f4c76b;--green:#79d6a2;--red:#f28b8b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#17334a 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:26px max(20px,calc((100vw - 1200px)/2));border-bottom:1px solid var(--line);background:#0b1420dd}
+.kicker{color:var(--cyan);font-size:11px;letter-spacing:.2em;font-weight:800}.brand{display:flex;align-items:center;gap:13px}.logo{width:42px;height:42px;border:1px solid var(--cyan);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-size:22px;box-shadow:0 0 22px #52d7e822}
+h1{font-size:clamp(25px,4vw,36px);margin:2px 0 0;letter-spacing:-.04em}header p{margin:8px 0 0;color:var(--muted);max-width:720px}
+main{max-width:1200px;margin:auto;padding:22px 20px 60px}.notice{border:1px solid #3b5368;background:#102131;border-radius:12px;padding:12px 15px;color:#c5d7e8;margin-bottom:18px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat,.panel{background:linear-gradient(145deg,var(--panel),#101a26);border:1px solid var(--line);border-radius:15px}.stat{padding:14px 16px}.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}.stat strong{font-size:25px}
+.panel{padding:17px;margin-top:15px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.panel h2{font-size:17px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:9px;margin:16px 0}
+input,select,button{font:inherit}input,select{width:100%;background:#0b1520;border:1px solid var(--line);color:var(--text);padding:10px 11px;border-radius:9px;min-width:0}
+button{border:1px solid var(--line);background:#1b3043;color:var(--text);padding:9px 13px;border-radius:9px;cursor:pointer;font-weight:650}button:hover{border-color:var(--cyan);color:var(--cyan)}button.primary{background:var(--cyan);color:#07131b;border-color:var(--cyan)}button.ghost{background:transparent}button.danger{color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;background:#0d1824;position:sticky;top:0}td,th{padding:11px 12px;border-bottom:1px solid #203144}tr:last-child td{border-bottom:0}tbody tr:hover{background:#172638}
+.name{font-weight:700}.type{color:var(--muted)}.rarity{font-weight:700}.common{color:#c5d2df}.uncommon{color:#79d6a2}.rare{color:#f4c76b}.legendary{color:#e3a5ff}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:2px 8px;font-size:11px;color:var(--muted)}
+.owned{accent-color:var(--cyan);width:17px;height:17px}.rank{width:65px;padding:6px}.qty{width:58px;padding:6px}
+.empty{text-align:center;color:var(--muted);padding:32px}.footer{color:var(--muted);font-size:12px;margin-top:16px}
+#status{color:var(--gold);font-size:12px}#status.good{color:var(--green)}.hide{display:none}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}}
+@media(max-width:430px){.controls{grid-template-columns:1fr}.controls input{grid-column:auto}.stats{gap:8px}.stat{padding:11px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div><div><div class="kicker">TENNO WORKSHOP / PERSONAL ARSENAL</div><h1>Frame Builder <span style="color:var(--cyan)">1.0</span></h1></div></div>
+<p>Your mod vault. Catalogue what exists, track what you own, and make smarter upgrade decisions.</p></header>
+<main>
+<div class="notice"><strong>Prototype 1.0:</strong> Your inventory is saved in this browser on this device. The public mod catalogue is loaded from the community-maintained WFCD dataset. This app does not connect to your Warframe account or modify the game.</div>
+<div class="stats">
+ <div class="stat"><small>Catalogued mods</small><strong id="total">—</strong></div>
+ <div class="stat"><small>Marked owned</small><strong id="ownedCount">0</strong></div>
+ <div class="stat"><small>Unique owned</small><strong id="uniqueCount">0</strong></div>
+ <div class="stat"><small>Owned duplicates</small><strong id="duplicates">0</strong></div>
+</div>
+<section class="panel">
+ <div class="panelhead"><div><h2>Mod inventory</h2><div class="sub">Search the catalogue, mark ownership, and record rank and quantity.</div></div><div class="actions"><button id="refresh">Refresh catalogue</button><button id="export">Export inventory</button><label class="buttonlike"><input id="importFile" type="file" accept=".json,.csv" class="hide"><button class="ghost" id="importBtn">Import inventory</button></label></div></div>
+ <div class="controls">
+  <input id="search" placeholder="Search mods by name, effect, or category…">
+  <select id="category"><option value="">All categories</option></select>
+  <select id="rarity"><option value="">All rarities</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Legendary</option><option>Unknown</option></select>
+  <select id="ownership"><option value="all">All mods</option><option value="owned">Owned only</option><option value="missing">Not owned</option><option value="duplicates">Duplicates only</option></select>
+ </div>
+ <div class="panelhead" style="margin-bottom:10px"><div id="resultCount" class="sub">Waiting for catalogue…</div><div id="status">Connecting to mod catalogue…</div></div>
+ <div class="tablewrap"><table><thead><tr><th>Owned</th><th>Mod</th><th>Category</th><th>Rarity</th><th>Rank</th><th>Qty</th><th>Polarity</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Loading the mod vault…</td></tr></tbody></table></div>
+ <div class="footer">Tip: mark a mod as owned, then set its current rank and total quantity. Duplicate counts are calculated as quantity minus one.</div>
+</section>
+<section class="panel">
+ <div class="panelhead"><div><h2>Next upgrades</h2><div class="sub">A first-pass shortlist based on rarity and duplicates, not a final keep/sell verdict.</div></div></div>
+ <div id="upgradeList" class="empty">Mark some mods as owned to populate this section.</div>
+</section>
+<div class="footer">Data source: <a href="https://github.com/WFCD/warframe-items" target="_blank" rel="noreferrer" style="color:var(--cyan)">WFCD / warframe-items</a>. Community data can contain omissions or classification quirks. Always verify before dissolving valuable mods.</div>
+</main>
+<script>
+const DATA_URL='https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/Mods.json';
+const STORE='frame-builder-1-inventory-v1';
+let catalog=[], inventory={};
+const $=id=>document.getElementById(id);
+function saved(){try{inventory=JSON.parse(localStorage.getItem(STORE)||'{}')}catch{inventory={}}}
+function persist(){localStorage.setItem(STORE,JSON.stringify(inventory));render()}
+function text(v){return v==null?'':String(v)}
+function normalize(raw){
+ const arr=Array.isArray(raw)?raw:(raw?.mods||raw?.data||raw?.items||[]);
+ return arr.map((m,i)=>{
+  const name=m.name||m.Name||m.uniqueName||m.itemName||`Unknown mod ${i+1}`;
+  const rarity=m.rarity||m.Rarity||m.tier||m.Tier||'Unknown';
+  const type=m.type||m.Type||m.category||m.Category||m.subcategory||'Other';
+  const polarity=m.polarity||m.Polarity||'';
+  const rank=Number(m.fusionLimit??m.maxRank??m.maxLevel??m.FusionLimit??m.levelStats?.length-1??0)||0;
+  const desc=m.description||m.Description||m.effect||'';
+  return {id:m.uniqueName||m.unique_name||m.name||name,name,rarity:canonicalRarity(rarity),type:text(type).replace(/ Mod$/i,''),polarity:text(polarity),maxRank:rank,description:text(desc)};
+ }).filter(m=>m.name&&!/Unknown mod/.test(m.name));
+}
+function canonicalRarity(v){let s=text(v).toLowerCase();if(s.includes('legend'))return'Legendary';if(s.includes('rare'))return'Rare';if(s.includes('uncommon'))return'Uncommon';if(s.includes('common'))return'Common';return'Unknown'}
+async function load(){
+ $('status').textContent='Loading community mod data…';$('status').className='';
+ try{
+  const r=await fetch(DATA_URL,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
+  const data=await r.json();catalog=normalize(data);
+  if(!catalog.length)throw Error('The dataset format changed or returned no mods.');
+  catalog.sort((a,b)=>a.name.localeCompare(b.name));
+  const cats=[...new Set(catalog.map(m=>m.type).filter(Boolean))].sort();
+  $('category').innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');
+  $('status').textContent=`Loaded ${catalog.length.toLocaleString()} mods`;$('status').className='good';
+  render();
+ }catch(e){
+  $('status').textContent='Catalogue could not load. Check your connection and try refresh.';
+  $('rows').innerHTML=`<tr><td colspan="7" class="empty">Could not load catalogue: ${esc(e.message)}<br>Some browsers or networks block raw GitHub requests.</td></tr>`;
+  $('upgradeList').textContent='Catalogue unavailable.';
+ }
+}
+function esc(s){return text(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getInv(m){return inventory[m.id]||{owned:false,rank:0,qty:1}}
+function render(){
+ $('total').textContent=catalog.length?catalog.length.toLocaleString():'—';
+ let owned=Object.values(inventory).filter(x=>x.owned);
+ $('ownedCount').textContent=owned.length;
+ $('uniqueCount').textContent=owned.length;
+ $('duplicates').textContent=owned.reduce((n,x)=>n+Math.max(0,(Number(x.qty)||1)-1),0);
+ if(!catalog.length)return;
+ const q=$('search').value.toLowerCase(),cat=$('category').value,rar=$('rarity').value,own=$('ownership').value;
+ const filtered=catalog.filter(m=>{
+  const inv=getInv(m),hay=(m.name+' '+m.description+' '+m.type).toLowerCase();
+  return (!q||hay.includes(q))&&(!cat||m.type===cat)&&(!rar||m.rarity===rar)&&
+   (own==='all'||(own==='owned'&&inv.owned)||(own==='missing'&&!inv.owned)||(own==='duplicates'&&inv.owned&&(inv.qty||1)>1));
+ });
+ $('resultCount').textContent=`Showing ${filtered.length.toLocaleString()} of ${catalog.length.toLocaleString()} mods`;
+ $('rows').innerHTML=filtered.length?filtered.slice(0,600).map(m=>{
+  const v=getInv(m),cl=m.rarity.toLowerCase();
+  return `<tr><td><input class="owned" type="checkbox" aria-label="Owned ${esc(m.name)}" data-id="${esc(m.id)}" data-field="owned" ${v.owned?'checked':''}></td><td><div class="name">${esc(m.name)}</div><div class="sub">${esc(m.description).slice(0,105)}</div></td><td class="type">${esc(m.type)}</td><td><span class="rarity ${cl}">${esc(m.rarity)}</span></td><td><input class="rank" type="number" min="0" max="${m.maxRank||10}" value="${Number(v.rank)||0}" data-id="${esc(m.id)}" data-field="rank" title="Current rank"></td><td><input class="qty" type="number" min="1" max="999" value="${Math.max(1,Number(v.qty)||1)}" data-id="${esc(m.id)}" data-field="qty" title="Quantity owned"></td><td>${esc(m.polarity||'—')}</td></tr>`
+ }).join(''):`<tr><td colspan="7" class="empty">No mods match those filters.</td></tr>`;
+ if(filtered.length>600)$('resultCount').textContent+=` · first 600 shown; narrow your search`;
+ renderUpgrades();
+}
+function renderUpgrades(){
+ const picks=catalog.filter(m=>getInv(m).owned).map(m=>({m,v:getInv(m)}))
+ .filter(x=>x.v.qty>1||x.m.rarity==='Legendary'||x.m.rarity==='Rare')
+ .sort((a,b)=>score(b)-score(a)).slice(0,8);
+ function score(x){return (x.m.rarity==='Legendary'?5:x.m.rarity==='Rare'?3:0)+Math.min(3,(x.v.qty||1)-1)}
+ $('upgradeList').innerHTML=picks.length?'<div class="tablewrap"><table style="min-width:0"><thead><tr><th>Mod</th><th>Rarity</th><th>Owned</th><th>Review</th></tr></thead><tbody>'+picks.map(x=>`<tr><td class="name">${esc(x.m.name)}</td><td>${esc(x.m.rarity)}</td><td>${x.v.qty}</td><td>${x.v.qty>1?'Review extra copies':'Keep / assess build value'}</td></tr>`).join('')+'</tbody></table></div>':'No owned rare/legendary mods or duplicates yet.';
+}
+$('rows').addEventListener('change',e=>{
+ const el=e.target;if(!el.dataset.id)return;
+ const id=el.dataset.id,field=el.dataset.field;
+ const old=inventory[id]||{owned:false,rank:0,qty:1};
+ inventory[id]={...old,[field]:field==='owned'?el.checked:Math.max(field==='rank'?0:1,Number(el.value)||0)};
+ if(field==='owned'&&el.checked&&!(inventory[id].qty>0))inventory[id].qty=1;
+ persist();
+});
+['search','category','rarity','ownership'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+$('refresh').onclick=load;
+$('export').onclick=()=>{
+ const blob=new Blob([JSON.stringify({app:'Frame Builder 1.0',exported:new Date().toISOString(),inventory},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='frame-builder-inventory.json';a.click();URL.revokeObjectURL(a.href);
+};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const t=await f.text();let obj;
+  if(f.name.toLowerCase().endsWith('.csv'))throw Error('CSV import is planned for a later version. Please import a Frame Builder JSON export.');
+  obj=JSON.parse(t);const incoming=obj.inventory||obj;
+  if(!incoming||typeof incoming!=='object')throw Error('File does not contain an inventory object.');
+  inventory={...inventory,...incoming};persist();$('status').textContent='Inventory imported';$('status').className='good';
+ }catch(err){alert('Import failed: '+err.message)}e.target.value='';
+};
+saved();load();
+</script>
+</body></html>
