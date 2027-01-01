@@ -15,6 +15,9 @@
 <style>
 .owned-badge{display:inline-flex;color:var(--accent);border:1px solid #355c60;background:#20383b;border-radius:20px;padding:6px 11px;font-size:12px;font-weight:700}.advisor-body{padding:0 20px 20px}.advisor-controls{display:grid;grid-template-columns:1.35fr 1.25fr 1fr;gap:12px}.advisor-profile{margin:13px 0;background:#0d1721;border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.advisor-profile strong{display:block;font-size:16px}.advisor-profile .sub{margin-top:4px}.polarity-config{border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--muted);margin:12px 0}.polarity-config summary{cursor:pointer;color:var(--text);font-weight:650}.slot-config{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.extra-settings{margin-bottom:12px}.exilus-toggle{display:flex;align-items:center;align-self:end;gap:8px;padding:10px 0}.exilus-toggle input{width:17px;height:17px;accent-color:var(--accent)}.advisor-action{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}.advisor-empty{border:1px dashed var(--line);border-radius:10px;padding:24px;text-align:center;color:var(--muted)}.advisor-note{line-height:1.6;margin:15px 0 0}.build-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 12px}.build-top h3{font-size:19px;margin:0}.build-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.build-metric{background:#0c1721;border:1px solid var(--line);border-radius:9px;padding:10px 12px}.build-metric small{color:var(--muted);display:block;font-size:11px}.build-metric b{font-size:21px;font-variant-numeric:tabular-nums;color:var(--accent)}.build-metric b.low{color:var(--gold)}.build-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.build-slot{background:#142330;border:1px solid #314454;border-radius:9px;padding:11px 13px;min-height:92px}.build-slot.special{border-color:#4d766b}.build-slot.empty-slot{border-style:dashed;background:#0f1923;color:var(--muted)}.build-slot-head{display:flex;align-items:center;justify-content:space-between;gap:7px;color:var(--muted);font-size:11px;margin-bottom:6px}.build-slot .effect{max-width:none}.build-slot .name{font-size:15px}.build-slot .ranktext{color:var(--muted);font-size:11px}.build-warning{padding:10px 12px;background:#322b1c;border:1px solid #614f2b;border-radius:8px;color:#f2d49b;font-size:12px;margin:12px 0}.stale{opacity:.68}.advisor-link{display:inline-block;color:var(--accent);font-weight:650;text-decoration:none;margin-right:4px;align-self:center}.advisor-link:hover{text-decoration:underline}
 @media(max-width:720px){.advisor-body{padding:0 13px 15px}.advisor-controls{grid-template-columns:1fr 1fr}.advisor-controls .field:first-child{grid-column:1/-1}.slot-config{grid-template-columns:repeat(2,minmax(0,1fr))}.build-metrics{grid-template-columns:repeat(2,1fr)}.build-grid{grid-template-columns:1fr}.build-slot{min-height:0}.owned-badge{font-size:11px}.exilus-toggle{font-size:12px}}
+</style><style>
+.catalog-index{padding:0 20px 15px}.index-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;margin-bottom:8px}.index-heading strong{font-size:13px;color:var(--text)}.letter-index{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}.letter-index button{padding:5px 0;min-width:28px;flex:0 0 28px;font-size:12px;background:#0d1721;color:var(--muted);border-radius:6px}.letter-index button.current,.page-buttons button.current{color:var(--accent);border-color:var(--accent);background:#20383b}.letter-index button:disabled{opacity:.25}#pageIndex{border:1px solid var(--line);border-radius:8px;background:#0d1721;overflow:hidden}#pageIndex summary{cursor:pointer;padding:10px 12px;font-size:13px;font-weight:650;color:var(--text)}#pageIndex summary .sub{float:right;font-weight:500}.page-buttons{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:6px;padding:0 10px 10px}.page-buttons button{padding:7px 9px;text-align:left;min-width:0;white-space:normal;line-height:1.3}.page-buttons button span{display:block;font-size:11px;color:var(--muted);overflow-wrap:anywhere;margin-top:4px}.page-buttons button.current span{color:#b1e2d9}.catalog-index .index-hidden{display:none}
+@media(max-width:720px){.catalog-index{padding:0 13px 13px}.letter-index button{flex-basis:30px;min-width:30px;padding:7px 0}.page-buttons{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.index-heading .sub{font-size:11px}}
 </style></head>
 <body>
 <div class="shell">
@@ -67,13 +70,15 @@
       <label class="field">Rarity<select id="rarity"><option value="">All rarities</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Legendary</option><option>Unknown</option></select></label>
       <label class="field">Sort by<select id="sort"><option value="name">Name A–Z</option><option value="rarity">Highest rarity</option><option value="qty">Most copies</option><option value="rank">Highest owned rank</option></select></label>
     </div>
+    <div class="catalog-index" id="catalogIndex"><div class="index-heading"><strong>Jump to a letter</strong><span id="resumeInfo" class="sub">Your catalogue page is saved automatically.</span></div><nav id="letterIndex" aria-label="Jump to a mod name by letter" class="letter-index"></nav><details id="pageIndex"><summary><span>Page index</span><span id="indexPageInfo" class="sub">Page 1</span></summary><div id="pageButtons" class="page-buttons" aria-label="Catalogue pages"></div></details></div>
     <div class="resultbar"><span id="resultCount" aria-live="polite">Waiting for catalogue…</span><span id="status" role="status">Loading catalogue…</span></div>
     <div class="tablewrap"><table><thead><tr><th>Owned</th><th>Mod / effect</th><th>Category</th><th>Rarity</th><th>Rank</th><th>Qty</th><th>Polarity</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Loading the mod vault…</td></tr></tbody></table></div>
-    <div class="pagination"><span class="sub" id="pageInfo">Page 1</span><div class="actions"><button id="prev" disabled>← Previous</button><button id="next" disabled>Next →</button></div></div>
+    <div class="pagination"><span class="sub" id="pageInfo">Page 1</span><div class="actions"><button id="prev" disabled>← Previous</button><button id="jumpIndex">Page index</button><button id="next" disabled>Next →</button></div></div>
   </section>
   <section class="panel" id="review"><div class="panelhead"><div><h2>Upgrade & duplicate review</h2><div class="sub">A shortlist for inspection, not a recommendation to dissolve or sell.</div></div></div><div id="upgradeList" class="empty">Mark some mods as owned to populate this section.</div></section>
   <section class="panel" id="guide"><div class="panelhead"><h2>How to use Frame Builder</h2></div><div class="guide"><ol>
     <li><b>Find a mod:</b> open your in-game or Companion inventory and search for its name here. Filter by category or rarity if needed.</li>
+    <li><b>Navigate the catalogue:</b> use the A–Z shortcuts or expand Page index to jump directly to any page. Your last unfiltered alphabetical page is remembered in this browser, even after searching or refreshing.</li>
     <li><b>Mark it owned:</b> check the box next to the matching mod. Some entries share a name, so check the category and effect.</li>
     <li><b>Record rank and copies:</b> enter the highest rank you own and the total number of copies. Leave rank at 0 for an unranked mod.</li>
     <li><b>Review your collection:</b> choose Owned or My collection from the navigation. Choose Duplicates to find mods with more than one copy.</li>
@@ -95,6 +100,13 @@ const esc=v=>str(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"
 const number=(v,fallback=0)=>Number.isFinite(Number(v))?Math.trunc(Number(v)):fallback;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,number(v,min)));
 let catalog=[],inventory=Object.create(null),view='all',page=1,loading=false;
+const PAGE_STORE='frame-builder-catalogue-position-v1';let rememberedPage=1;
+try{rememberedPage=Math.max(1,number(localStorage.getItem(PAGE_STORE),1));}catch(e){}
+page=rememberedPage;
+function isMainCatalogue(){return view==='all'&&!$('search').value.trim()&&!$('category').value&&!$('rarity').value&&$('sort').value==='name';}
+function saveCataloguePage(){if(!isMainCatalogue())return;rememberedPage=page;try{localStorage.setItem(PAGE_STORE,String(page));}catch(e){}}
+function goToPage(n,scroll=true){page=number(n,1);render();if(scroll)$('catalogIndex').scrollIntoView({block:'start'});}
+function resetForFilters(){page=isMainCatalogue()?rememberedPage:1;render();}
 const rarityOrder={Legendary:4,Rare:3,Uncommon:2,Common:1,Unknown:0};
 function validRecord(v){return v&&typeof v==='object'&&!Array.isArray(v)&&typeof v.owned==='boolean'}
 function cleanRecords(raw){
@@ -171,6 +183,7 @@ function render(){
  const start=(page-1)*PAGE_SIZE,end=Math.min(start+PAGE_SIZE,filtered.length);
  $('resultCount').textContent=filtered.length?(start+1).toLocaleString()+'–'+end.toLocaleString()+' of '+filtered.length.toLocaleString()+' matching entries':'0 matching entries';
  $('pageInfo').textContent='Page '+page+' of '+pages;
+ saveCataloguePage();renderCatalogueIndex(filtered,pages,start,end,sort);
  $('prev').disabled=page<=1;$('next').disabled=page>=pages;
  $('rows').innerHTML=filtered.length?filtered.slice(start,end).map(m=>{
   const v=getInv(m),attr=' data-id="'+esc(m.id)+'" ',disabled=v.owned?'':' disabled';
@@ -178,6 +191,16 @@ function render(){
   return '<tr class="'+(v.owned?'is-owned':'')+'"><td><label><input class="owned" type="checkbox" aria-label="Owned '+esc(m.name)+'" '+attr+'data-field="owned" '+(v.owned?'checked':'')+'><span class="mobile-only"> Owned</span></label></td><td><div class="name">'+esc(m.name)+'</div>'+(effect?'<div class="effect">'+esc(effectLabel+effect)+'</div>':'')+'</td><td class="muted">'+esc(m.type)+'</td><td><span class="rarity '+m.rarity.toLowerCase()+'">'+esc(m.rarity)+'</span></td><td><div class="rankline"><input class="rank" type="number" min="0" max="'+(m.maxRank??100)+'" value="'+v.rank+'" aria-label="Rank '+esc(m.name)+'" '+attr+'data-field="rank"'+disabled+'>'+(m.maxRank!==null?'<small>/ '+m.maxRank+'</small>':'')+'</div></td><td><input class="qty" type="number" min="1" max="999999" value="'+v.qty+'" aria-label="Quantity '+esc(m.name)+'" '+attr+'data-field="qty"'+disabled+'></td><td class="muted">'+esc(m.polarity||'—')+'</td></tr>'
  }).join(''):'<tr><td colspan="7" class="empty">No mods match these filters. Try a different search or category.</td></tr>';
  renderReview();
+}
+function renderCatalogueIndex(filtered,pages,start,end,sort){
+  const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),firstByLetter=new Map();
+  if(sort==='name')filtered.forEach((m,i)=>{const l=m.name.charAt(0).toUpperCase();if(!firstByLetter.has(l))firstByLetter.set(l,i);});
+  const firstOnPage=filtered[start]?.name.charAt(0).toUpperCase();
+  $('letterIndex').innerHTML=letters.map(l=>{const pos=firstByLetter.get(l),target=pos===undefined?null:Math.floor(pos/PAGE_SIZE)+1;return '<button type="button" data-letter="'+l+'" '+(target===null?'disabled':'data-page="'+target+'"')+' class="'+(l===firstOnPage?'current':'')+'" aria-label="Jump to '+l+'">'+l+'</button>'}).join('');
+  $('letterIndex').classList.toggle('index-hidden',sort!=='name');
+  $('resumeInfo').textContent=sort!=='name'?'Letter jumps are available with Name A–Z sorting.':isMainCatalogue()?'Page '+rememberedPage+' saved on this device.':'Clear filters to resume your saved catalogue page ('+rememberedPage+').';
+  $('indexPageInfo').textContent='Page '+page+' of '+pages;
+  $('pageButtons').innerHTML=filtered.length?Array.from({length:pages},(_,i)=>{const a=filtered[i*PAGE_SIZE].name,b=filtered[Math.min((i+1)*PAGE_SIZE,filtered.length)-1].name,n=i+1;return '<button type="button" data-page="'+n+'" class="'+(n===page?'current':'')+'" '+(n===page?'aria-current="page"':'')+' aria-label="Page '+n+': '+esc(a)+' to '+esc(b)+'">Page '+n+'<span>'+esc(a)+' – '+esc(b)+'</span></button>';}).join(''):'<div class="sub">No matching mods.</div>';
 }
 function renderReview(){
  const items=catalog.filter(m=>getInv(m).owned).map(m=>({m,v:getInv(m)}));
@@ -187,7 +210,7 @@ function renderReview(){
  $('upgradeList').innerHTML=picks.length?picks.map(({m,v})=>'<div class="reviewrow"><div><div class="name">'+esc(m.name)+'</div><div class="sub">'+esc(v.qty>1?(v.qty-1)+' extra '+(v.qty===2?'copy':'copies'):'Rank '+v.rank+' of '+m.maxRank)+'</div></div><span class="rarity '+m.rarity.toLowerCase()+'">'+esc(m.rarity)+'</span></div>').join(''):'No extra copies or owned, not-max-ranked rare/legendary mods to review yet.';
 }
 function setView(v){
- view=v;page=1;
+ if(view!==v){view=v;page=isMainCatalogue()?rememberedPage:1;}
  for(const el of document.querySelectorAll('[data-view]')){
   const active=el.dataset.view===view;el.classList.toggle('active',active);
   if(el.tagName==='BUTTON')el.setAttribute('aria-pressed',String(active));
@@ -205,9 +228,12 @@ $('rows').addEventListener('change',e=>{
  else v.qty=clamp(el.value,1,999999);
  inventory[id]=v;persist();
 });
-['search','category','rarity','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',()=>{page=1;render()}));
-$('prev').onclick=()=>{page--;render();$('inventory').scrollIntoView({block:'start'})};
-$('next').onclick=()=>{page++;render();$('inventory').scrollIntoView({block:'start'})};
+['search','category','rarity','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',resetForFilters));
+$('prev').onclick=()=>goToPage(page-1);
+$('next').onclick=()=>goToPage(page+1);
+$('letterIndex').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b){const letter=b.dataset.letter;goToPage(b.dataset.page);$('letterIndex').querySelector('[data-letter="'+letter+'"]')?.focus({preventScroll:true});}});
+$('pageButtons').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b){goToPage(b.dataset.page);$('pageButtons').querySelector('[aria-current="page"]')?.focus({preventScroll:true});}});
+$('jumpIndex').onclick=()=>{$('pageIndex').open=true;$('catalogIndex').scrollIntoView({block:'start'});$('pageIndex').querySelector('summary').focus({preventScroll:true});};
 $('refresh').onclick=load;
 $('export').onclick=()=>{
  const blob=new Blob([JSON.stringify({app:'Frame Builder 2.0',exported:new Date().toISOString(),inventory},null,2)],{type:'application/json'});
@@ -218,7 +244,7 @@ $('importFile').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
  try{
   const obj=JSON.parse(await f.text()),incoming=cleanRecords(obj.inventory??obj);
-  Object.assign(inventory,incoming);page=1;persist();status('Imported '+Object.keys(incoming).length+' saved entries',true);
+  Object.assign(inventory,incoming);persist();status('Imported '+Object.keys(incoming).length+' saved entries',true);
  }catch(err){alert('Import failed: '+err.message)}
  e.target.value='';
 };
