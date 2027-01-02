@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1119">
-<title>Frame Builder 2.6.1</title>
+<title>Frame Builder 2.6.2</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1119;--surface:#111b27;--raised:#182534;--line:#29394a;--text:#edf4fa;--muted:#a7b9cc;--accent:#65e6d3;--gold:#e9be72;--red:#f99a9a;--violet:#d4a9fa;--shadow:0 12px 35px #0002}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent)}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button{cursor:pointer;color:var(--text);background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-weight:650;white-space:nowrap}button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.4;cursor:default}button.primary{background:var(--accent);color:#09231f;border-color:var(--accent)}button.primary:hover{background:#a1f5e8;color:#09231f}input,select{min-width:0;width:100%;background:#0c1620;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text)}input::placeholder{color:#8396a9}
@@ -87,11 +87,27 @@ html{scroll-padding-top:16px}body{font:14px/1.55 system-ui,-apple-system,BlinkMa
 @media(max-width:900px){#inventory.view-cards tbody{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){#inventory .panelhead{padding:13px}#inventory .tabs{padding:10px 13px 7px}#inventory .controls{padding-bottom:9px}#inventory .resultbar{padding:7px 13px}#inventory .letter-index button{min-width:28px;flex-basis:28px;padding:5px 0}#inventory.view-cards .tablewrap{padding:8px}#inventory.view-cards tbody{gap:7px}#inventory.view-cards tbody tr{padding:9px;gap:5px}#inventory.view-cards td:nth-child(2) .name{font-size:14px}#inventory.view-cards .rank,#inventory.view-cards .qty{min-height:32px}}
 @media(max-width:370px){#inventory.view-cards tbody{grid-template-columns:1fr}}
+</style><style id="release-notes-ui">
+.hub-head-links{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.release-body{padding:20px 24px 24px;display:grid;gap:10px}
+.release-note{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:start;gap:17px;padding:16px 18px;background:#131d28;border:1px solid #344452;border-radius:9px}
+.release-current{background:linear-gradient(110deg,#1c3438,#16222e 65%);border-color:#527e78;box-shadow:inset 3px 0 #8ce5d3}
+.release-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.release-version{font-size:17px;font-weight:800;color:var(--text);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.release-type,.release-latest{display:inline-flex;border:1px solid #4b606c;border-radius:5px;padding:2px 6px;font-size:10px;font-weight:700;line-height:1.3;text-transform:uppercase;letter-spacing:.03em;color:#bbcad5}
+.release-type.hotfix{color:#b3f4e6;border-color:#467773;background:#1a3436}.release-type.feature{color:#e9c68b;border-color:#806d48;background:#302b22}.release-type.interface{color:#cce3ff;border-color:#536b85;background:#253044}
+.release-latest{color:#b7f4e4;border-color:#68998e;background:#264944}
+.release-content h3{font-size:16px;line-height:1.3;margin:0 0 6px;color:#ecf2f5}
+.release-content ul{margin:0;padding-left:18px;font-size:13px;color:#b7c3cf;line-height:1.55}
+.release-content li{padding:2px 0}.release-content li::marker{color:#87b5b4}
+.release-footer{margin:5px 0 0}
+@media(max-width:720px){.release-body{padding:13px;gap:8px}.release-note{grid-template-columns:1fr;gap:8px;padding:13px}.release-meta{gap:5px}.release-content h3{font-size:15px}.release-content ul{font-size:12px}.hub-head-links{gap:8px}.hub-head-links a{font-size:11px}}
+@media(max-width:400px){.hub-head-links{gap:4px 9px}.hub-head-links a{font-size:11px}}
 </style></head>
 <body>
 <div class="shell">
 <aside class="sidebar" aria-label="Workspace navigation">
-  <a class="brand" href="#home"><div class="mark" aria-hidden="true"><span>✦</span></div><div><strong>FRAME BUILDER</strong><small>Version 2.6.1</small></div></a>
+  <a class="brand" href="#home"><div class="mark" aria-hidden="true"><span>✦</span></div><div><strong>FRAME BUILDER</strong><small>Version 2.6.2</small></div></a>
   <button id="mobileNav" class="mobile-nav" aria-expanded="false" aria-controls="mainNav" type="button">☰ <span>Menu</span></button>
   <nav class="nav" id="mainNav" aria-label="Main navigation">
     <div class="nav-group"><a href="#home"><span class="navicon" aria-hidden="true">⌂</span>Overview</a></div>
@@ -104,7 +120,7 @@ html{scroll-padding-top:16px}body{font:14px/1.55 system-ui,-apple-system,BlinkMa
     <a href="#collection" data-view="owned"><span class="navicon" aria-hidden="true">✓</span>My collection</a>
     <a href="#duplicates-view" data-view="duplicates"><span class="navicon" aria-hidden="true">≋</span>Duplicates</a>
     <a href="#review"><span class="navicon" aria-hidden="true">↑</span>Upgrade review</a></div>
-    <div class="nav-group"><div class="nav-label">Support</div><a href="#guide"><span class="navicon" aria-hidden="true">?</span>How to use</a><a href="#contact"><span class="navicon" aria-hidden="true">✉</span>Contact creator</a></div>
+    <div class="nav-group"><div class="nav-label">Support</div><a href="#hotfixes"><span class="navicon" aria-hidden="true">↻</span>Hotfixes &amp; updates</a><a href="#guide"><span class="navicon" aria-hidden="true">?</span>How to use</a><a href="#contact"><span class="navicon" aria-hidden="true">✉</span>Contact creator</a></div>
   </nav>
   <div class="sidefoot"><b><span class="online-dot"></span> Local collection</b>Saved in this browser. Export a backup when changing devices.</div>
 </aside>
@@ -119,7 +135,7 @@ html{scroll-padding-top:16px}body{font:14px/1.55 system-ui,-apple-system,BlinkMa
     <div class="stat"><small>Extra copies</small><strong id="duplicates">0</strong></div>
   </section>
 <section class="home-hub" aria-label="Tools">
-  <div class="hub-head"><h2>Build workshop</h2><a href="#guide">How to use ↗</a></div>
+  <div class="hub-head"><h2>Build workshop</h2><div class="hub-head-links"><a href="#hotfixes">What’s new ↗</a><a href="#guide">How to use ↗</a></div></div>
   <div class="hub-grid">
     <a class="hub-card" href="#advisor"><div class="hub-icon" aria-hidden="true">✧</div><div><h3>Warframe builds</h3><p>Generate an owned-mod loadout.</p></div><span class="hub-arrow" aria-hidden="true">↗</span></a>
     <a class="hub-card" href="#equipment"><div class="hub-icon" aria-hidden="true">◇</div><div><h3>Equipment builds</h3><p>Weapons, companions and more.</p></div><span class="hub-arrow" aria-hidden="true">↗</span></a>
@@ -178,6 +194,24 @@ html{scroll-padding-top:16px}body{font:14px/1.55 system-ui,-apple-system,BlinkMa
     <div class="pagination"><span class="sub" id="pageInfo">Page 1</span><div class="actions"><button id="prev" disabled>← Previous</button><button id="jumpIndex">Page index</button><button id="next" disabled>Next →</button></div></div>
   </section>
   <section class="panel" id="review"><div class="panelhead"><div><h2>Upgrade & duplicate review</h2><div class="sub">A shortlist for inspection, not a recommendation to dissolve or sell.</div></div></div><div id="upgradeList" class="empty">Mark some mods as owned to populate this section.</div></section>
+  <section class="panel" id="hotfixes" aria-labelledby="hotfixTitle">
+<div class="panelhead"><div><h2 id="hotfixTitle">Hotfixes &amp; updates</h2><div class="sub">Frame Builder release history, newest first.</div></div><span class="owned-badge">Current version · 2.6.2</span></div>
+<div class="release-body">
+<article class="release-note release-current"><div class="release-meta"><span class="release-version">v2.6.2</span><span class="release-type hotfix">Hotfix</span><span class="release-latest">Latest</span></div><div class="release-content"><h3>Release notes &amp; updates</h3><ul><li>Added this dedicated hotfix and version history screen.</li><li>Added a What's new shortcut on the dashboard.</li><li>No changes to inventory, mod data or build recommendations.</li></ul></div></article>
+<article class="release-note"><div class="release-meta"><span class="release-version">v2.6.1</span><span class="release-type hotfix">Hotfix</span></div><div class="release-content"><h3>Compact catalogue cards</h3><ul><li>Reduced card height and spacing; four columns on typical desktops, five on wide screens, two on most phones.</li><li>Retained ownership, rank, quantity, rarity and acquisition controls.</li><li>Kept 50 mods per page and existing catalogue position.</li></ul></div></article>
+<article class="release-note"><div class="release-meta"><span class="release-version">v2.6</span><span class="release-type interface">Interface</span></div><div class="release-content"><h3>Dashboard redesign</h3><ul><li>Introduced an overview dashboard, original sci-fi artwork and separate workspaces.</li><li>Added card/list catalogue views, rarity colors, visual build slots and collapsible mobile navigation.</li><li>Preserved the existing recommendation engine and saved inventory.</li></ul></div></article>
+<article class="release-note"><div class="release-meta"><span class="release-version">v2.5</span><span class="release-type feature">Feature</span></div><div class="release-content"><h3>Full Warframe community reference coverage</h3><ul><li>Expanded Community Builds to all 122 selectable Warframe entries, including Prime and Umbra variants.</li><li>Added frame-specific starter checklists, player build directory links, search and pagination.</li><li>Checklists are independent suggestions, not copies of exact community builds.</li></ul></div></article>
+<article class="release-note"><div class="release-meta"><span class="release-version">v2.4</span><span class="release-type feature">Feature</span></div><div class="release-content"><h3>Smart Build, Community Builds &amp; Build Matcher</h3><ul><li>Introduced credited community guides and independent mod checklists.</li><li>Added inventory matching, rank gaps, compatible substitutes, acquisition links and estimated capacity/polarity changes.</li><li>Kept recommendations limited to owned mods.</li></ul></div></article>
+<article class="release-note"><div class="release-meta"><span class="release-version">v2.3.1</span><span class="release-type hotfix">Hotfix</span></div><div class="release-content"><h3>Recommendation compatibility</h3><ul><li>Excluded legacy mod variants and restricted firing-mode suggestions from relevant recommendations.</li></ul></div></article>
+<article class="release-note"><div class="release-meta"><span class="release-version">v2.3</span><span class="release-type feature">Feature</span></div><div class="release-content"><h3>Build strategies and upgrade roadmaps</h3><ul><li>Added selected community-informed Warframe profiles.</li><li>Introduced capacity-checked upgrade suggestions and mod acquisition information.</li></ul></div></article>
+<article class="release-note"><div class="release-meta"><span class="release-version">v2.2.2</span><span class="release-type hotfix">Hotfix</span></div><div class="release-content"><h3>Creator contact</h3><ul><li>Added a contact screen with copyable Warframe, PlayStation Network and Discord handles.</li></ul></div></article>
+<article class="release-note"><div class="release-meta"><span class="release-version">v2.2.1</span><span class="release-type hotfix">Hotfix</span></div><div class="release-content"><h3>Default Warframe selection</h3><ul><li>Default selection now starts with the first alphabetical Warframe instead of Uriel.</li></ul></div></article>
+<article class="release-note"><div class="release-meta"><span class="release-version">v2.2</span><span class="release-type interface">Interface</span></div><div class="release-content"><h3>Sci-fi interface update</h3><ul><li>Added original armory artwork, illuminated styling and responsive layout improvements.</li></ul></div></article>
+<article class="release-note"><div class="release-meta"><span class="release-version">v2.1</span><span class="release-type feature">Feature</span></div><div class="release-content"><h3>Equipment support</h3><ul><li>Expanded owned-mod recommendations to primary, secondary and melee weapons, companions, Archwing and Necramechs.</li></ul></div></article>
+<article class="release-note"><div class="release-meta"><span class="release-version">v2.0</span><span class="release-type feature">Feature</span></div><div class="release-content"><h3>Owned-mod Warframe build advisor</h3><ul><li>Added all-frame owned-mod build recommendations.</li><li>Introduced alphabetical jumps and saved catalogue page navigation in a subsequent update.</li></ul></div></article>
+<article class="release-note"><div class="release-meta"><span class="release-version">v1.0</span><span class="release-type launch">Launch</span></div><div class="release-content"><h3>Original Frame Builder</h3><ul><li>Launched the mod catalogue and personal collection management.</li><li>Added a usage guide and interface improvements during early development.</li></ul></div></article>
+<p class="sub release-footer">Have a suggestion or found a bug? <a href="#contact">Contact the creator.</a> See the <a href="https://github.com/mcgrooze420-FrameBuilder1/frame-builder/commits/main/" target="_blank" rel="noopener noreferrer">project commit history</a> for technical details.</p>
+</div></section>
   <section class="panel" id="guide"><div class="panelhead"><h2>How to use Frame Builder</h2></div><div class="guide"><ol>
     <li><b>Find a mod:</b> open your in-game or Companion inventory and search for its name here. Filter by category or rarity if needed.</li>
     <li><b>Navigate the catalogue:</b> use the A–Z shortcuts or expand Page index to jump directly to any page. Your last unfiltered alphabetical page is remembered in this browser, even after searching or refreshing.</li>
@@ -830,8 +864,8 @@ render();load();
 <script id="dashboard-ui">
 (function(){
 'use strict';
-const panels=['home','advisor','equipment','community','matcher','inventory','review','guide','contact'];
-const routes={home:['home','Overview'],advisor:['advisor','Warframe builds'],equipment:['equipment','Equipment builds'],community:['community','Community builds'],matcher:['matcher','Build matcher'],inventory:['inventory','Mod catalogue','all'],collection:['inventory','My collection','owned'],'duplicates-view':['inventory','Duplicates','duplicates'],review:['review','Upgrade review'],guide:['guide','How to use'],contact:['contact','Contact creator']};
+const panels=['home','advisor','equipment','community','matcher','inventory','review','hotfixes','guide','contact'];
+const routes={home:['home','Overview'],advisor:['advisor','Warframe builds'],equipment:['equipment','Equipment builds'],community:['community','Community builds'],matcher:['matcher','Build matcher'],inventory:['inventory','Mod catalogue','all'],collection:['inventory','My collection','owned'],'duplicates-view':['inventory','Duplicates','duplicates'],review:['review','Upgrade review'],hotfixes:['hotfixes','Hotfixes & updates'],guide:['guide','How to use'],contact:['contact','Contact creator']};
 const sidebar=document.querySelector('.sidebar'),menu=document.getElementById('mobileNav');
 const closeMenu=()=>{sidebar.classList.remove('menu-open');menu.setAttribute('aria-expanded','false')};
 menu.addEventListener('click',()=>{const open=sidebar.classList.toggle('menu-open');menu.setAttribute('aria-expanded',String(open))});
